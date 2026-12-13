@@ -9,6 +9,8 @@ from dotenv import load_dotenv
 
 from fastapi import FastAPI, Path, Query, Depends, HTTPException
 
+from fastapi.middleware.cors import CORSMiddleware
+
 from sqlalchemy import (
     Column,
     Integer,
@@ -301,7 +303,12 @@ app = FastAPI(
     version="1.0"
 )
 
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 # ============================================================
 # 11. GET STUDENT BY ID
 # ============================================================
